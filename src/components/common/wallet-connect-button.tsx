@@ -1,36 +1,23 @@
 'use client';
 
+import { useWallet } from '@solana/wallet-adapter-react';
+import { WalletMultiButton } from '@solana/wallet-adapter-react-ui';
+import { useEffect } from 'react';
 import { useAppStore } from '@/store/store';
-import { Button } from '@/components/ui/button';
-import { LogIn, LogOut } from 'lucide-react';
 
 const WalletConnectButton = () => {
-  const { walletAddress, setWalletAddress, disconnectWallet } = useAppStore();
+  const { wallet, publicKey } = useWallet();
+  const { setWalletAddress, disconnectWallet } = useAppStore();
 
-  const handleConnect = () => {
-    setWalletAddress();
-  };
+  useEffect(() => {
+    if (publicKey) {
+      setWalletAddress(publicKey.toBase58());
+    } else {
+      disconnectWallet();
+    }
+  }, [publicKey, setWalletAddress, disconnectWallet]);
 
-  const handleDisconnect = () => {
-    disconnectWallet();
-  };
-
-  if (walletAddress) {
-    return (
-      <Button onClick={handleDisconnect} variant="outline">
-        <span className="hidden sm:inline">{`${walletAddress.slice(0, 4)}...${walletAddress.slice(-4)}`}</span>
-        <span className="sm:hidden">Disconnect</span>
-        <LogOut className="ml-2 h-4 w-4" />
-      </Button>
-    );
-  }
-
-  return (
-    <Button onClick={handleConnect}>
-      <span>Connect Wallet</span>
-      <LogIn className="ml-2 h-4 w-4" />
-    </Button>
-  );
+  return <WalletMultiButton />;
 };
 
 export default WalletConnectButton;

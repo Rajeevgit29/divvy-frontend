@@ -14,15 +14,12 @@ type AppState = {
   txStatus: TxStatus;
   txHash: string | null;
   error: string | null;
-  setWalletAddress: () => void;
+  setWalletAddress: (address: string) => void;
   disconnectWallet: () => void;
   mintClaim: (data: { daoAddress: string; amount: number; dueDate: Date }) => Promise<string | undefined>;
   performAction: (nftId: string, action: ClaimAction) => Promise<string | undefined>;
   resetTxStatus: () => void;
 };
-
-// This is a mock wallet address
-const MOCK_WALLET_ADDRESS = '5rA8ZkR6TBEU1x8aV2R1jZ9eQ9fL9kP4bA7vY3X2wE1o';
 
 export const useAppStore = create<AppState>((set, get) => ({
   walletAddress: null,
@@ -30,7 +27,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   txStatus: 'idle',
   txHash: null,
   error: null,
-  setWalletAddress: () => set({ walletAddress: MOCK_WALLET_ADDRESS }),
+  setWalletAddress: (address) => set({ walletAddress: address }),
   disconnectWallet: () => set({ walletAddress: null }),
   
   mintClaim: async (data) => {
