@@ -8,7 +8,7 @@ const WalletConnectButton = () => {
   const { walletAddress, setWalletAddress, disconnectWallet } = useAppStore();
 
   const handleConnect = () => {
-    setWalletAddress('5rA8ZkR6TBEU1x8aV2R1jZ9eQ9fL9kP4bA7vY3X2wE1o');
+    setWalletAddress();
   };
 
   const handleDisconnect = () => {

@@ -11,7 +11,7 @@ import TransactionModal from './transaction-modal';
 import { Card, CardContent } from '../ui/card';
 
 const DashboardClient = () => {
-  const { walletAddress, claimNFTs, txStatus } = useAppStore();
+  const { walletAddress, claimNFTs } = useAppStore();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const mockBalance = 1250.75;
 

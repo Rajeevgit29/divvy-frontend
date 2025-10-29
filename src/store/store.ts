@@ -14,7 +14,7 @@ type AppState = {
   txStatus: TxStatus;
   txHash: string | null;
   error: string | null;
-  setWalletAddress: (address: string) => void;
+  setWalletAddress: () => void;
   disconnectWallet: () => void;
   mintClaim: (data: { daoAddress: string; amount: number; dueDate: Date }) => Promise<string | undefined>;
   performAction: (nftId: string, action: ClaimAction) => Promise<string | undefined>;
