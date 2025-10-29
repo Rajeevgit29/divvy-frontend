@@ -5,6 +5,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { Navbar } from '@/components/common/navbar';
 import { Footer } from '@/components/common/footer';
 import SolanaWalletProvider from '@/components/common/solana-wallet-provider';
+import SplashCursor from '@/components/common/splash-cursor';
 
 export const metadata: Metadata = {
   title: 'Pay-Later DAO',
@@ -24,6 +25,7 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased">
+        <SplashCursor />
         <SolanaWalletProvider>
           <div className="flex min-h-screen flex-col">
             <Navbar />
