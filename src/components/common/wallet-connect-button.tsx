@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 import { useAppStore } from '@/store/store';
 
 const WalletConnectButton = () => {
-  const { wallet, publicKey } = useWallet();
+  const { publicKey } = useWallet();
   const { setWalletAddress, disconnectWallet } = useAppStore();
   const [isClient, setIsClient] = useState(false);
 

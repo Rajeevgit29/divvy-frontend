@@ -76,7 +76,7 @@ const VariableProximity = ({
     return () => {
       container?.removeEventListener('mousemove', handleMouseMove);
     };
-  }, [containerRef, fromFontVariationSettings, toFontVariationSettings, radius, falloff]);
+  }, [containerRef, fromFontVariationSettings, toFontVariationSettings, radius, falloff, label]);
 
   const parseFontVariationSettings = (settings: string) => {
     const result: { [key: string]: number } = {};

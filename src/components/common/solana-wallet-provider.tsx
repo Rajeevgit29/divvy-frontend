@@ -16,7 +16,7 @@ const SolanaWalletProvider: FC<{ children: React.ReactNode }> = ({ children }) =
         () => [
             new PhantomWalletAdapter(),
         ],
-        [network]
+        []
     );
 
     return (
